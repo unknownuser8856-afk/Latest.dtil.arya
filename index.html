@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillShare - Video Learning Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Auth Page -->
+  <div id="auth-page" class="page active">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="var(--color-primary)"/>
+            <path d="M20 16L32 24L20 32V16Z" fill="white"/>
+          </svg>
+        </div>
+        <h1>SkillShare Platform</h1>
+        <p class="auth-subtitle">Learn and teach skills through video</p>
+        <button class="btn btn--primary btn--lg btn--full-width" onclick="app.login()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-right: 8px;">
+            <path d="M10 2C5.58 2 2 5.58 2 10C2 14.42 5.58 18 10 18C14.42 18 18 14.42 18 10C18 5.58 14.42 2 10 2Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M10 6V10L13 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Login with Replit
+        </button>
+        <div class="auth-features">
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="var(--color-primary)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="var(--color-primary)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="var(--color-primary)" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>Upload Videos &amp; Earn Credits</span>
+          </div>
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="6" width="20" height="12" rx="2" stroke="var(--color-primary)" stroke-width="2"/>
+              <path d="M10 9L14 12L10 15V9Z" fill="var(--color-primary)"/>
+            </svg>
+            <span>Create &amp; Sell Courses</span>
+          </div>
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="var(--color-primary)" stroke-width="2"/>
+              <path d="M4 20C4 16 7.58 12.8 12 12.8C16.42 12.8 20 16 20 20" stroke="var(--color-primary)" stroke-width="2"/>
+            </svg>
+            <span>Learn from Experts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="main-app" class="page">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand" onclick="app.navigate('dashboard')">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="8" fill="var(--color-primary)"/>
+            <path d="M20 16L32 24L20 32V16Z" fill="white"/>
+          </svg>
+          <span>SkillShare</span>
+        </div>
+        <div class="nav-links">
+          <a href="#" onclick="app.navigate('dashboard'); return false;">Dashboard</a>
+          <a href="#" onclick="app.navigate('browse'); return false;">Browse Courses</a>
+          <a href="#" onclick="app.navigate('my-courses'); return false;">My Courses</a>
+          <a href="#" onclick="app.navigate('my-teaching'); return false;">My Teaching</a>
+          <a href="#" onclick="app.navigate('upload'); return false;">Upload Video</a>
+        </div>
+        <div class="nav-actions">
+          <div class="credit-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="nav-credits">0</span> credits
+          </div>
+          <div class="user-menu">
+            <button class="user-avatar" onclick="app.toggleUserMenu()">
+              <span id="user-initials">U</span>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <div class="dropdown-header">
+                <div class="user-info">
+                  <strong id="dropdown-username">User</strong>
+                  <span id="dropdown-email">user@example.com</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#" onclick="app.navigate('profile'); return false;">Profile Settings</a>
+              <a href="#" onclick="app.navigate('transactions'); return false;">Credit History</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" onclick="app.logout(); return false;" class="logout-link">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Dashboard View -->
+      <div id="dashboard-view" class="view">
+        <div class="view-header">
+          <h1>Dashboard</h1>
+          <p class="view-subtitle">Welcome back! Here's your activity overview</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card" style="background: var(--color-bg-1);">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="var(--color-primary)" stroke-width="2"/>
+                <path d="M12 6V12L16 14" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-credits">0</div>
+              <div class="stat-label">Total Credits</div>
+            </div>
+          </div>
+          
+          <div class="stat-card" style="background: var(--color-bg-2);">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="6" width="20" height="12" rx="2" stroke="var(--color-primary)" stroke-width="2"/>
+                <path d="M10 9L14 12L10 15V9Z" fill="var(--color-primary)"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-videos">0</div>
+              <div class="stat-label">Videos Uploaded</div>
+            </div>
+          </div>
+          
+          <div class="stat-card" style="background: var(--color-bg-3);">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="var(--color-primary)" stroke-width="2"/>
+                <path d="M2 12L12 17L22 12" stroke="var(--color-primary)" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-teaching">0</div>
+              <div class="stat-label">Courses Teaching</div>
+            </div>
+          </div>
+          
+          <div class="stat-card" style="background: var(--color-bg-4);">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="2" stroke="var(--color-primary)" stroke-width="2"/>
+                <path d="M3 10H21" stroke="var(--color-primary)" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-enrolled">0</div>
+              <div class="stat-label">Courses Enrolled</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-section">
+            <h2>Recent Activity</h2>
+            <div class="activity-list" id="activity-list">
+              <div class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" stroke="var(--color-text-secondary)" stroke-width="2"/>
+                  <path d="M12 8V12" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="12" cy="16" r="1" fill="var(--color-text-secondary)"/>
+                </svg>
+                <p>No recent activity</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dashboard-section">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions">
+              <button class="action-btn" onclick="app.navigate('upload')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Upload Video</span>
+              </button>
+              <button class="action-btn" onclick="app.navigate('create-course')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Create Course</span>
+              </button>
+              <button class="action-btn" onclick="app.navigate('browse')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                  <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Browse Courses</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Video View -->
+      <div id="upload-view" class="view">
+        <div class="view-header">
+          <h1>Upload Video</h1>
+          <p class="view-subtitle">Share your knowledge and earn 10 credits per video</p>
+        </div>
+        
+        <div class="upload-container">
+          <div class="upload-card">
+            <form id="upload-form" onsubmit="app.handleVideoUpload(event)">
+              <div class="form-group">
+                <label class="form-label">Video File</label>
+                <div class="file-upload-area" id="file-upload-area" onclick="document.getElementById('video-file').click()">
+                  <input type="file" id="video-file" accept=".mp4,.webm" style="display:none;" onchange="app.handleFileSelect(event)">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5V19M5 12H19" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <p>Click to select video file</p>
+                  <span class="file-info">Supports: .mp4, .webm (max 5 minutes)</span>
+                </div>
+                <div id="file-selected" class="file-selected" style="display:none;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="4" width="16" height="16" rx="2" stroke="var(--color-primary)" stroke-width="2"/>
+                    <path d="M9 12L11 14L15 10" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span id="file-name"></span>
+                  <button type="button" class="btn-remove" onclick="app.removeFile()">&times;</button>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="video-title">Video Title</label>
+                <input type="text" id="video-title" class="form-control" placeholder="Enter video title" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="video-description">Description</label>
+                <textarea id="video-description" class="form-control" rows="4" placeholder="Describe what viewers will learn" required></textarea>
+              </div>
+              
+              <div id="upload-progress" class="upload-progress" style="display:none;">
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Uploading... 0%</p>
+              </div>
+              
+              <button type="submit" class="btn btn--primary btn--lg btn--full-width" id="upload-btn">
+                Upload Video &amp; Earn 10 Credits
+              </button>
+            </form>
+          </div>
+          
+          <div class="upload-info">
+            <h3>Earning Credits</h3>
+            <div class="info-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="var(--color-primary)" stroke-width="2"/>
+                <path d="M9 12L11 14L15 10" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <strong>10 Credits Per Video</strong>
+                <p>Earn credits instantly upon upload</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="16" height="16" rx="2" stroke="var(--color-primary)" stroke-width="2"/>
+                <path d="M8 10H16M8 14H12" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <strong>Add to Courses</strong>
+                <p>Use videos to create courses</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="var(--color-primary)" stroke-width="2"/>
+              </svg>
+              <div>
+                <strong>Set Your Price</strong>
+                <p>Price courses in credits</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browse Courses View -->
+      <div id="browse-view" class="view">
+        <div class="view-header">
+          <h1>Browse Courses</h1>
+          <p class="view-subtitle">Discover educational content from expert instructors</p>
+        </div>
+        
+        <div class="browse-filters">
+          <div class="search-bar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search courses..." oninput="app.filterCourses()">
+          </div>
+          
+          <select id="category-filter" class="form-control" onchange="app.filterCourses()">
+            <option value="">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Design">Design</option>
+            <option value="Business">Business</option>
+            <option value="Music">Music</option>
+            <option value="Fitness">Fitness</option>
+            <option value="Languages">Languages</option>
+            <option value="Cooking">Cooking</option>
+            <option value="Photography">Photography</option>
+          </select>
+          
+          <select id="price-filter" class="form-control" onchange="app.filterCourses()">
+            <option value="">All Prices</option>
+            <option value="0-50">0-50 credits</option>
+            <option value="51-100">51-100 credits</option>
+            <option value="101-200">101-200 credits</option>
+            <option value="201+">201+ credits</option>
+          </select>
+        </div>
+        
+        <div class="courses-grid" id="courses-grid">
+          <!-- Courses will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Course Detail View -->
+      <div id="course-detail-view" class="view">
+        <div class="course-detail-container" id="course-detail-container">
+          <!-- Course details will be loaded here -->
+        </div>
+      </div>
+
+      <!-- My Courses View -->
+      <div id="my-courses-view" class="view">
+        <div class="view-header">
+          <h1>My Courses</h1>
+          <p class="view-subtitle">Courses you're enrolled in</p>
+        </div>
+        <div class="courses-grid" id="my-courses-grid">
+          <!-- Enrolled courses will be loaded here -->
+        </div>
+      </div>
+
+      <!-- My Teaching View -->
+      <div id="my-teaching-view" class="view">
+        <div class="view-header">
+          <h1>My Teaching</h1>
+          <p class="view-subtitle">Courses you're teaching</p>
+          <button class="btn btn--primary" onclick="app.navigate('create-course')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Create New Course
+          </button>
+        </div>
+        <div class="courses-grid" id="my-teaching-grid">
+          <!-- Teaching courses will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Create Course View -->
+      <div id="create-course-view" class="view">
+        <div class="view-header">
+          <h1>Create Course</h1>
+          <p class="view-subtitle">Bundle your videos into a course</p>
+        </div>
+        
+        <div class="create-course-container">
+          <form id="create-course-form" onsubmit="app.handleCourseCreation(event)">
+            <div class="form-group">
+              <label class="form-label" for="course-title">Course Title</label>
+              <input type="text" id="course-title" class="form-control" placeholder="e.g., Complete Web Development Bootcamp" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="course-description">Course Description</label>
+              <textarea id="course-description" class="form-control" rows="4" placeholder="Describe what students will learn in this course" required></textarea>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="course-category">Category</label>
+                <select id="course-category" class="form-control" required>
+                  <option value="">Select category</option>
+                  <option value="Programming">Programming</option>
+                  <option value="Design">Design</option>
+                  <option value="Business">Business</option>
+                  <option value="Music">Music</option>
+                  <option value="Fitness">Fitness</option>
+                  <option value="Languages">Languages</option>
+                  <option value="Cooking">Cooking</option>
+                  <option value="Photography">Photography</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="course-price">Price (Credits)</label>
+                <input type="number" id="course-price" class="form-control" min="0" placeholder="e.g., 100" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Select Videos</label>
+              <div id="video-selection" class="video-selection">
+                <!-- User's videos will be loaded here -->
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn--primary btn--lg btn--full-width">
+              Create Course
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Transactions View -->
+      <div id="transactions-view" class="view">
+        <div class="view-header">
+          <h1>Credit History</h1>
+          <p class="view-subtitle">Your credit transactions</p>
+        </div>
+        
+        <div class="transactions-container">
+          <div class="transaction-list" id="transaction-list">
+            <!-- Transactions will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile View -->
+      <div id="profile-view" class="view">
+        <div class="view-header">
+          <h1>Profile Settings</h1>
+          <p class="view-subtitle">Manage your account information</p>
+        </div>
+        
+        <div class="profile-container">
+          <form id="profile-form" onsubmit="app.handleProfileUpdate(event)">
+            <div class="form-group">
+              <label class="form-label" for="profile-name">Full Name</label>
+              <input type="text" id="profile-name" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="profile-email">Email</label>
+              <input type="email" id="profile-email" class="form-control" disabled>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="profile-bio">Bio</label>
+              <textarea id="profile-bio" class="form-control" rows="4" placeholder="Tell us about yourself"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn--primary btn--lg">
+              Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-icon success">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 id="modal-title">Success!</h2>
+      <p id="modal-message">Action completed successfully</p>
+      <button class="btn btn--primary" onclick="app.closeModal()">OK</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
